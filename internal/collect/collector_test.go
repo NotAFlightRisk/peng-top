@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/shirou/gopsutil/v4/cpu"
+	"github.com/shirou/gopsutil/v4/disk"
 )
 
 func TestUsageIgnoresGuestTimeAndCountsIOWaitAsIdle(t *testing.T) {
@@ -117,5 +118,31 @@ func TestAPanickingReaderBecomesAnError(t *testing.T) {
 	err := safely(func() error { panic("boom") })
 	if err == nil {
 		t.Fatal("the panic got swallowed")
+	}
+}
+
+func TestSensorNamesDistinguishRepeatedReadings(t *testing.T) {
+	rows := []Sensor{{Name: "nvme_composite", Temp: 45}, {Name: "nvme_composite", Temp: 52}, {Name: "nvme_composite 2", Temp: 62}}
+	nameAndSortSensors(rows)
+	for i, want := range []Sensor{{Name: "nvme_composite", Temp: 45}, {Name: "nvme_composite 2", Temp: 62}, {Name: "nvme_composite 3", Temp: 52}} {
+		if rows[i] != want {
+			t.Fatalf("sensors = %+v", rows)
+		}
+	}
+}
+
+func TestMountReaderUsesLastDeviceAtEachPath(t *testing.T) {
+	path := t.TempDir()
+	reader := mountReader{parts: every[[]disk.PartitionStat]{next: time.Now().Add(time.Hour), val: []disk.PartitionStat{
+		{Mountpoint: path, Device: "hidden", Fstype: "ext4"},
+		{Mountpoint: path, Device: "visible", Fstype: "ext4"},
+	}}}
+	var snapshot Snapshot
+	if err := reader.read(context.Background(), &snapshot, 0); err != nil {
+		t.Fatal(err)
+	}
+	mounts := snapshot.Disks.Mounts
+	if len(mounts) != 1 || mounts[0].Device != "visible" {
+		t.Fatalf("mounts = %+v", mounts)
 	}
 }
