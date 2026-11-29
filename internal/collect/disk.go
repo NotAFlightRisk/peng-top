@@ -51,7 +51,7 @@ func (r *mountReader) read(ctx context.Context, s *Snapshot, _ float64) error {
 		r.parts.stale()
 		return errors.Join(err, errors.New("no filesystems found"))
 	}
-	// Usage reads the visible filesystem at a path, even for a covered mount.
+	// statfs only sees the top mount at a path, so that one wins
 	last := make(map[string]int, len(parts))
 	for i, p := range parts {
 		last[p.Mountpoint] = i

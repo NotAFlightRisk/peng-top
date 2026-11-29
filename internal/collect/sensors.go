@@ -63,7 +63,7 @@ func readSensors(ctx context.Context) ([]Sensor, error) {
 }
 
 func nameAndSortSensors(out []Sensor) {
-	// Reserve real labels first, including any that already end in a number.
+	// real names go in first, so a sensor already called "x 2" keeps its name
 	next := make(map[string]int, len(out))
 	for _, sensor := range out {
 		next[sensor.Name] = 1
