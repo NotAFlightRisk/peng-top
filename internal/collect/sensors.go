@@ -5,6 +5,7 @@ import (
 	"errors"
 	"log/slog"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -57,6 +58,29 @@ func readSensors(ctx context.Context) ([]Sensor, error) {
 	if err != nil {
 		slog.Debug("some sensors wouldn't read", "why", err)
 	}
-	slices.SortFunc(out, func(a, b Sensor) int { return strings.Compare(a.Name, b.Name) })
+	nameAndSortSensors(out)
 	return out, nil
+}
+
+func nameAndSortSensors(out []Sensor) {
+	// real names go in first, so a sensor already called "x 2" keeps its name
+	next := make(map[string]int, len(out))
+	for _, sensor := range out {
+		next[sensor.Name] = 1
+	}
+	for i, sensor := range out {
+		n := next[sensor.Name]
+		if n > 1 {
+			for {
+				label := sensor.Name + " " + strconv.Itoa(n)
+				if _, exists := next[label]; !exists {
+					out[i].Name = label
+					break
+				}
+				n++
+			}
+		}
+		next[sensor.Name] = n + 1
+	}
+	slices.SortFunc(out, func(a, b Sensor) int { return strings.Compare(a.Name, b.Name) })
 }

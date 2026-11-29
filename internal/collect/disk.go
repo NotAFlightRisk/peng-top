@@ -51,10 +51,15 @@ func (r *mountReader) read(ctx context.Context, s *Snapshot, _ float64) error {
 		r.parts.stale()
 		return errors.Join(err, errors.New("no filesystems found"))
 	}
+	// statfs only sees the top mount at a path, so that one wins
+	last := make(map[string]int, len(parts))
+	for i, p := range parts {
+		last[p.Mountpoint] = i
+	}
 	seen := map[string]int{}
 	var mounts []Mount
-	for _, p := range parts {
-		if slices.Contains(skipFS, p.Fstype) || macSystemVolume(p.Mountpoint) {
+	for i, p := range parts {
+		if last[p.Mountpoint] != i || slices.Contains(skipFS, p.Fstype) || macSystemVolume(p.Mountpoint) {
 			continue
 		}
 		u, err := disk.UsageWithContext(ctx, r.env.HostPath(p.Mountpoint))
