@@ -37,6 +37,9 @@ func TestNonsenseValuesAreRejected(t *testing.T) {
 		{"--interval", "100ms"},
 		{"--history", "0"},
 		{"--auth", "nopassword"},
+		{"--auth", ":"},
+		{"--auth", "admin:"},
+		{"--auth", ":hunter2"},
 	} {
 		if _, err := Parse(args, io.Discard); err == nil {
 			t.Errorf("%v was let through", args)

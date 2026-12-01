@@ -91,7 +91,8 @@ func (c Config) validate() []error {
 	if c.History < 1 {
 		errs = append(errs, errors.New("history needs to be at least 1"))
 	}
-	if c.Auth != "" && !strings.Contains(c.Auth, ":") {
+	user, pass, _ := strings.Cut(c.Auth, ":")
+	if c.Auth != "" && (user == "" || pass == "") {
 		errs = append(errs, errors.New("auth wants user:password"))
 	}
 	return errs
