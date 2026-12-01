@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/NotAFlightRisk/peng-top/internal/logx"
@@ -72,10 +73,12 @@ func inContainer() bool {
 }
 
 func sameNetwork(hostRoot string) bool {
-	ours, err1 := os.Readlink("/proc/self/ns/net")
-	theirs, err2 := os.Readlink(filepath.Join(hostRoot, "proc", "1", "ns", "net"))
-	return err1 != nil || err2 != nil || ours == theirs
+	ours, err1 := os.ReadDir("/sys/class/net")
+	theirs, err2 := os.ReadDir(filepath.Join(hostRoot, "sys", "class", "net"))
+	return err1 != nil || err2 != nil || slices.EqualFunc(ours, theirs, sameName)
 }
+
+func sameName(a, b os.DirEntry) bool { return a.Name() == b.Name() }
 
 func exists(path string) bool {
 	_, err := os.Stat(path)

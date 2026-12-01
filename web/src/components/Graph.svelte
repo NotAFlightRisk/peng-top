@@ -27,7 +27,9 @@
   const addUp = (layers: number[][]) =>
     layers[0].map((_, i) => sum(layers.map((layer) => layer[i])))
   const lanes = $derived(stack ? series.map((_, n) => addUp(series.slice(0, n + 1))) : series)
-  const ceiling = $derived(max ?? niceMax(Math.max(1, ...lanes.flat()), settings.binary ? 1024 : 1000))
+  const columns = $derived(cell?.width && size?.width ? Math.floor(size.width / (cell.width / 2)) : 0)
+  const visible = $derived(lanes.map((lane) => lane.slice(-columns)))
+  const ceiling = $derived(max ?? niceMax(Math.max(1, ...visible.flat()), settings.binary ? 1024 : 1000))
 
   // rounds up to 1, 2 or 5 times a power of ten in the peak's display unit
   function niceMax(peak: number, base: number) {
@@ -68,7 +70,6 @@
 
     const ink = colours(canvas)
     const step = { x: cell.width / 2, y: cell.height / 4 }
-    const columns = Math.floor(box.width / step.x)
     const laneHeight = mirror ? box.height / 2 : box.height
     const rows = Math.floor(laneHeight / step.y)
     const toRows = (v: number) => Math.round((Math.min(v, ceiling) / ceiling) * rows)

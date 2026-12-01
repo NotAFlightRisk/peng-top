@@ -36,10 +36,12 @@ export function rows(list: Proc[], showKernel: boolean): Row[] {
   )
   if (!table.tree || needle) return visible.sort(compare).map((p) => ({ ...p, depth: 0 }))
 
-  const pids = new Set(visible.map((p) => p.pid))
+  const byPid = new Map(visible.map((p) => [p.pid, p]))
   const children = new Map<number, Proc[]>()
   for (const p of visible) {
-    const parent = pids.has(p.ppid) && p.ppid !== p.pid ? p.ppid : 0
+    const mum = byPid.get(p.ppid)
+    // Windows keeps a dead parent's pid, which a newer process can pick up
+    const parent = mum && mum !== p && mum.started <= p.started ? mum.pid : 0
     const siblings = children.get(parent)
     if (siblings) siblings.push(p)
     else children.set(parent, [p])
