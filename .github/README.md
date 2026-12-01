@@ -53,6 +53,8 @@ docker run -d --name peng-top --pid host --network host -v /:/host:ro,rslave ghc
 
 Then open [localhost:7340](http://localhost:7340). Those three flags are what let it see the host rather than its own container: `--pid host` for the processes, `--network host` for the network, and the read-only `/` mount for disks, sensors and the rest. Without the mount it still runs, it just shows the container (and says so in the top bar). Without `--network host` the network numbers are the container's, and the System tab says so.
 
+The image listens on your whole network, so anyone who can reach port 7340 sees every process and command line. Add `-e PENGTOP_AUTH=user:password` to ask for a login, ideally behind HTTPS.
+
 Prefer Compose? There's a ready-made [`docker/compose.yaml`](../docker/compose.yaml):
 
 ```bash

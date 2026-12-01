@@ -9,3 +9,4 @@ services:
       - /:/host:ro,rslave
     environment:
       PENGTOP_PORT: 7340
+      # PENGTOP_AUTH: user:password
