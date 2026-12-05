@@ -100,6 +100,7 @@
                   <button
                     class="proc-pick"
                     style:padding-inline-start="{p.depth * 2}ch"
+                    aria-pressed={p.pid === table.selected}
                     onclick={() => (table.selected = p.pid)}
                     >{#if p.depth}<span class="muted">└─ </span>{/if}{p.name}{#if p.cmd}<span
                         class="proc-cmd muted">{p.cmd}</span

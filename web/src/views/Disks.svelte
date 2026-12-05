@@ -34,7 +34,8 @@
           </p>
         {/each}
       {:else}
-        <div class="mount-scroll">
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <div class="mount-scroll" tabindex="0" role="region" aria-label="mounts">
           <table class="mount-table">
             <thead>
               <tr>
