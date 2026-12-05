@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-<img src="./screenshot.png" alt="peng-top's overview tab: a CPU graph with a meter per core, memory and swap meters, network traffic, disk usage and the busiest processes, laid out in boxes like a terminal app" width="800" />
+<img src="https://raw.githubusercontent.com/NotAFlightRisk/peng-top/main/.github/screenshot.png" alt="peng-top's overview tab: a CPU graph with a meter per core, memory and swap meters, network traffic, disk usage and the busiest processes, laid out in boxes like a terminal app" width="800" />
 </p>
 
 <details>
@@ -55,7 +55,7 @@ Then open [localhost:7340](http://localhost:7340). Those three flags are what le
 
 The image listens on your whole network, so anyone who can reach port 7340 sees every process and command line. Add `-e PENGTOP_AUTH=user:password` to ask for a login, ideally behind HTTPS.
 
-Prefer Compose? There's a ready-made [`docker/compose.yaml`](../docker/compose.yaml):
+Prefer Compose? There's a ready-made [`docker/compose.yaml`](https://github.com/NotAFlightRisk/peng-top/blob/main/docker/compose.yaml):
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/NotAFlightRisk/peng-top/main/docker/compose.yaml
@@ -167,7 +167,7 @@ On macOS a login item does the same job, and on Windows a Task Scheduler task se
 <p  align="center">
   <a href="https://github.com/NotAFlightRisk"><img width="64" src="https://pixelflare.cc/iain/gif/penguin-dance.gif" /></a><br>
   <sup>
-    <i>Licensed under <a href="../LICENSE">MIT</a>, © <a href="https://peng.ly">NotAFlightRisk</a> 2026</i>
+    <i>Licensed under <a href="https://github.com/NotAFlightRisk/peng-top/blob/main/LICENSE">MIT</a>, © <a href="https://peng.ly">NotAFlightRisk</a> 2026</i>
   </sup>
 </p>
 

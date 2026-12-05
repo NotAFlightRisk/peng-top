@@ -83,7 +83,7 @@ export function onKey(e: KeyboardEvent) {
     tick().then(() => document.getElementById('proc-filter')?.focus())
   } else if (procs && (key === 'j' || key === 'ArrowDown')) move(1)
   else if (procs && (key === 'k' || key === 'ArrowUp')) move(-1)
-  else if (nav.view === 'processes' && sortKeys[key]) sortBy(sortKeys[key])
+  else if (procs && sortKeys[key]) sortBy(sortKeys[key])
   else if (scrollBy[key]) {
     const screen = document.querySelector<HTMLElement>('.screen')
     screen?.scrollBy({ top: scrollBy[key](screen) })

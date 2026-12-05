@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log/slog"
 	"math"
@@ -100,7 +101,7 @@ func (c *Collector) sample(ctx context.Context, publish bool) {
 	full, err := json.Marshal(s)
 	s.Procs = nil
 	light, err2 := json.Marshal(s)
-	if err != nil || err2 != nil {
+	if err := errors.Join(err, err2); err != nil {
 		slog.Error("couldn't encode a reading, which really shouldn't happen", "err", err)
 		return
 	}

@@ -58,11 +58,3 @@ iains-notes/
 /peng-top.exe
 web/dist/*
 !web/dist/.gitkeep
-
-# Built UI, embedded by web/embed.go
-web/dist/*
-!web/dist/.gitkeep
-
-# Go
-/peng-top
-/peng-top.exe

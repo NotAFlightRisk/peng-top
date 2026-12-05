@@ -117,8 +117,10 @@ func (r *procReader) username(uid uint32) string {
 		return name
 	}
 	name := strconv.FormatUint(uint64(uid), 10)
-	if u, err := user.LookupId(name); err == nil && r.env.Root == "" {
-		name = u.Username
+	if r.env.Root == "" {
+		if u, err := user.LookupId(name); err == nil {
+			name = u.Username
+		}
 	}
 	r.users[uid] = name
 	return name
