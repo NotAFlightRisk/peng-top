@@ -79,6 +79,7 @@
     <button class="status status-{stream.status}" onclick={() => stream.toggle()} title="pause or resume (p)">
       <span class="status-dot" aria-hidden="true"></span>{statusLabel[stream.status]}
     </button>
+    <span class="visually-hidden" role="status">{statusLabel[stream.status]}</span>
     <time class="clock muted">{new Date(now).toLocaleTimeString()}</time>
     <a class="settings-link" href="#settings" aria-current={nav.view === 'settings' ? 'page' : undefined}>
       settings
