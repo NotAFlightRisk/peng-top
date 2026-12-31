@@ -19,7 +19,7 @@
     series(stream.history, (s) => s.disks?.io?.find((d) => d.name === name)?.[key])
 </script>
 
-<div class="disks-view" class:compact>
+<div class={['disks-view', { compact }]}>
   <Panel title="disks" hotkey={compact ? '4' : undefined} class="disks-main">
     {#if mounts.length}
       {#if compact}

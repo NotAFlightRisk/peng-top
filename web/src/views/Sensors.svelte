@@ -22,7 +22,7 @@
   {#if sensors.length}<span>hottest {temp(peak, settings.tempUnit)}</span>{/if}
 {/snippet}
 
-<div class="sensors-view" class:compact>
+<div class={['sensors-view', { compact }]}>
   <Panel title="sensors" hotkey={compact ? '6' : undefined} aside={summary} class="sensors-main">
     {#if sensors.length}
       {#if !compact}

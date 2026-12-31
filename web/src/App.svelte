@@ -72,7 +72,7 @@
     {/if}
     <span class="spacer"></span>
     {#if issues}
-      <a class="issues" class:unseen={issues > nav.seenIssues} href="#system">
+      <a class={['issues', { unseen: issues > nav.seenIssues }]} href="#system">
         {issues} unavailable
       </a>
     {/if}

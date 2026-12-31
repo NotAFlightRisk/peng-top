@@ -33,7 +33,7 @@
   {#if mem}<span>{size(mem.used)} of {size(total)}</span>{/if}
 {/snippet}
 
-<div class="memory-view" class:compact>
+<div class={['memory-view', { compact }]}>
   <Panel title="memory" hotkey={compact ? '3' : undefined} aside={summary} class="memory-main">
     {#if mem}
       <Graph

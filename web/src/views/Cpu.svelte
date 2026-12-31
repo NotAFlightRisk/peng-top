@@ -33,7 +33,7 @@
   {/if}
 {/snippet}
 
-<div class="cpu-view" class:compact>
+<div class={['cpu-view', { compact }]}>
   <Panel title="cpu" hotkey={compact ? '2' : undefined} aside={summary} class="cpu-main">
     {#if cpu}
       <Graph series={[total]} max={100} label="total cpu use over time, now {pct(cpu.total)}" />
