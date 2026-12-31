@@ -88,7 +88,7 @@
           </thead>
           <tbody>
             {#each capped as p (p.pid)}
-              <tr class="proc-row" class:selected={p.pid === table.selected} data-pid={p.pid}>
+              <tr class={['proc-row', { selected: p.pid === table.selected }]} data-pid={p.pid}>
                 <td class="col-pid num">{p.pid}</td>
                 <td class="col-user">{p.user}</td>
                 <td class="col-cpu num">{pct(p.cpu / scale)}</td>

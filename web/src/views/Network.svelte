@@ -43,7 +43,7 @@
   </div>
 {/if}
 
-<div class="network-view" class:compact>
+<div class={['network-view', { compact }]}>
   {#if compact}
     <Panel title="network" hotkey="5">
       {#if stream.latest?.net}
@@ -95,7 +95,7 @@
         <dd>{n.mtu}</dd>
       {/if}
       <dt class="muted">errors / drops</dt>
-      <dd class:bad={n.errors + n.drops > 0}>{n.errors} / {n.drops}</dd>
+      <dd class={{ bad: n.errors + n.drops > 0 }}>{n.errors} / {n.drops}</dd>
     </dl>
   </Panel>
 {/snippet}
